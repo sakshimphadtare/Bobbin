@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" style="height: 100%;">
 {% load static %}
@@ -228,7 +229,8 @@
           <li class="nav-item me-3 navbar-slide-item" style="animation-delay:.8s;"><a class="nav-link" href="{% url 'view_wishlist' %}"><i class="bi bi-heart-fill"></i></a></li>
           <li class="nav-item me-3 navbar-slide-item" style="animation-delay:1s;"><a class="nav-link" href="{% url 'view_cart' %}"><i class="bi bi-cart3"></i> Cart{% if cart_count > 0 %} <span class="badge bg-danger">{{ cart_count }}</span>{% endif %}</a></li>
           <li class="nav-item navbar-slide-item" style="animation-delay:1.2s;">
-            <form method="POST" action="{% url 'logout' %}">{% csrf_token %}
+            <form method="POST" action="/logout/">
+              {% csrf_token %}
               <button type="submit" class="nav-link btn btn-link text-white p-0 border-0 bg-transparent">Logout ({{ user.email }})</button>
             </form>
           </li>

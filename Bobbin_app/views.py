@@ -1,3 +1,4 @@
+
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Product, CartItem, WishlistItem, Review
 from django.contrib.auth import login, authenticate, logout as auth_logout
@@ -19,6 +20,7 @@ def test_base_template(request):
 
 def home_view(request):
     return render(request, "Bobbin_app/home.html")
+
 # ------------------ Search -------------------
 
 def search_suggestions(request):
@@ -99,14 +101,12 @@ def product_list_view(request):
 def product_detail_view(request, pk):
     product = get_object_or_404(Product, pk=pk)
 
-    # Images for carousel
     images = []
     for i in range(1, 4):
         img = getattr(product, f'image{i}', None)
         if img:
             images.append(img.url)
 
-    # Safe handling of size options
     size_options = []
     if hasattr(product, "size_options") and product.size_options:
         size_options = [s.strip() for s in product.size_options.split(",") if s.strip()]
